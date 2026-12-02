@@ -1,19 +1,19 @@
 .leaderboard-card {
   width: 100%;
-  padding: 24px;
-  border: 1px solid var(--line);
-  border-radius: var(--curve-md);
-  background: var(--paper);
-  box-shadow: var(--shadow-card);
+  padding: 26px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--void-2);
+  box-shadow: var(--shadow-sm);
 }
 
 .leaderboard-header {
-  margin-bottom: 16px;
-  padding-bottom: 15px;
+  margin-bottom: 18px;
+  padding-bottom: 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--border);
 }
 
 .leaderboard-header__titles {
@@ -23,49 +23,53 @@
 }
 
 .leaderboard-title {
+  font-family: "Syne", sans-serif;
   margin: 0;
-  color: var(--ink);
-  font-size: 1.2rem;
-  font-weight: 850;
-  letter-spacing: -0.04em;
+  color: var(--text);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .leaderboard-subtitle {
-  color: var(--muted);
-  font-size: 0.84rem;
+  color: var(--text-dim);
+  font-size: 0.82rem;
+  font-weight: 400;
 }
 
 .leaderboard-subtitle strong {
-  color: var(--blue-deep);
+  color: var(--violet-bright);
+  font-weight: 600;
 }
 
 .leaderboard-empty {
-  padding: 32px 18px;
+  padding: 36px 18px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  border: 1px dashed var(--line-strong);
-  border-radius: 15px;
-  background: var(--canvas);
+  gap: 8px;
+  border: 1px dashed var(--border-mid);
+  border-radius: var(--r-md);
+  background: var(--void-3);
   text-align: center;
 }
 
 .leaderboard-empty__icon {
-  margin-bottom: 5px;
-  color: #a0b768;
+  margin-bottom: 4px;
+  color: var(--text-dim);
 }
 
 .leaderboard-empty__text {
-  color: var(--ink);
-  font-size: 0.96rem;
-  font-weight: 800;
+  color: var(--text-soft);
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 
 .leaderboard-empty__hint {
-  color: var(--muted);
-  font-size: 0.85rem;
+  color: var(--text-dim);
+  font-size: 0.82rem;
+  font-weight: 400;
 }
 
 .leaderboard-list {
@@ -73,31 +77,32 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   list-style: none;
 }
 
 .leaderboard-item {
-  padding: 10px 13px;
+  padding: 11px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   border: 1px solid transparent;
-  border-radius: 13px;
-  background: var(--canvas);
+  border-radius: var(--r-md);
+  background: var(--void-3);
+  transition: border-color 140ms ease, background-color 140ms ease;
 }
 
 .leaderboard-item.is-top-tier {
-  border-color: var(--line);
-  background: #fbfdfb;
+  border-color: var(--border);
+  background: var(--void-4);
 }
 
 .leaderboard-item__player {
   min-width: 0;
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 12px;
 }
 
 .rank-indicator {
@@ -107,33 +112,36 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
-  color: var(--ink-soft);
-  background: var(--canvas-deep);
-  font-size: 0.78rem;
-  font-weight: 900;
+  border-radius: 8px;
+  color: var(--text-dim);
+  background: var(--void-5);
+  font-size: 0.76rem;
+  font-weight: 700;
 }
 
 .rank-1 {
-  color: #4f6119;
-  background: var(--lime);
+  color: #fff;
+  background: var(--violet);
+  box-shadow: 0 4px 12px var(--violet-glow);
 }
 
 .rank-2 {
-  color: var(--blue-deep);
-  background: #c8e5e9;
+  color: var(--magenta);
+  background: var(--magenta-pale);
+  border: 1px solid rgba(232, 121, 249, 0.3);
 }
 
 .rank-3 {
-  color: #9f5039;
-  background: #f6d4c9;
+  color: var(--emerald);
+  background: var(--emerald-pale);
+  border: 1px solid rgba(16, 185, 129, 0.3);
 }
 
 .player-name {
   overflow: hidden;
-  color: var(--ink);
-  font-size: 0.94rem;
-  font-weight: 700;
+  color: var(--text);
+  font-size: 0.93rem;
+  font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -141,22 +149,23 @@
 .leaderboard-item__score {
   display: flex;
   align-items: baseline;
-  gap: 5px;
+  gap: 4px;
 }
 
 .leaderboard-item__score strong {
-  color: var(--blue-deep);
-  font-size: 1.06rem;
-  font-weight: 900;
+  color: var(--violet-bright);
+  font-size: 1.05rem;
+  font-weight: 700;
 }
 
 .score-label {
-  color: var(--muted);
-  font-size: 0.73rem;
+  color: var(--text-dim);
+  font-size: 0.72rem;
+  font-weight: 500;
 }
 
 @media (max-width: 640px) {
   .leaderboard-card {
-    padding: 19px;
+    padding: 18px;
   }
 }

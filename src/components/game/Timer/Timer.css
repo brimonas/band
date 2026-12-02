@@ -1,27 +1,80 @@
-.timer-stat {
-  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+.timer-bar-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 140px;
 }
 
-.timer-stat.is-warning {
-  border-color: #efb4a2;
-  color: #bb553c;
-  background: var(--coral-pale);
-  animation: time-warning 900ms ease-in-out infinite alternate;
+.timer-bar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
-.timer-stat.is-warning .game-stat__icon,
-.timer-stat.is-warning .game-stat__value {
-  color: #bb553c;
+.timer-bar-label {
+  color: var(--text-dim);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
-@keyframes time-warning {
-  to {
-    box-shadow: 0 0 0 4px rgba(228, 119, 93, 0.1);
-  }
+.timer-bar-value {
+  color: var(--text-soft);
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition: color 300ms ease;
+}
+
+.timer-bar-track {
+  width: 100%;
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--void-5);
+  overflow: hidden;
+}
+
+.timer-bar-fill {
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: linear-gradient(90deg, var(--violet), var(--violet-bright));
+  transition: width 1s linear, background 300ms ease;
+  transform-origin: left;
+}
+
+/* Warning: amber */
+.timer-bar-wrap.is-warning .timer-bar-fill {
+  background: linear-gradient(90deg, var(--amber), #fbbf24);
+}
+
+.timer-bar-wrap.is-warning .timer-bar-value {
+  color: var(--amber);
+}
+
+/* Critical: rose + pulse */
+.timer-bar-wrap.is-critical .timer-bar-fill {
+  background: linear-gradient(90deg, var(--rose), #fb7185);
+  animation: bar-pulse 700ms ease-in-out infinite alternate;
+}
+
+.timer-bar-wrap.is-critical .timer-bar-value {
+  color: var(--rose);
+}
+
+@keyframes bar-pulse {
+  to { opacity: 0.6; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .timer-stat.is-warning {
+  .timer-bar-wrap.is-critical .timer-bar-fill {
     animation: none;
+  }
+}
+
+@media (max-width: 500px) {
+  .timer-bar-wrap {
+    min-width: 110px;
   }
 }

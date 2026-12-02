@@ -1,16 +1,16 @@
 .play-again-btn {
   width: 100%;
   min-height: 48px;
-  padding: 12px 17px;
-  border: 1px solid var(--blue);
-  border-radius: var(--curve-sm);
+  padding: 12px 18px;
+  border: 1px solid rgba(139, 92, 246, 0.5);
+  border-radius: var(--r-md);
   color: white;
-  background: var(--blue);
-  font-size: 0.91rem;
+  background: var(--violet);
+  font-size: 0.9rem;
+  font-weight: 700;
 }
 
 .play-again-btn:hover {
-  border-color: var(--blue-deep);
-  background: var(--blue-deep);
-  box-shadow: 0 7px 15px rgba(23, 107, 135, 0.18);
+  background: var(--violet-bright);
+  box-shadow: var(--shadow-violet);
 }

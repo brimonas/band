@@ -1,5 +1,5 @@
 import { useContext, useState } from "react";
-import { Trophy, Check } from "lucide-react";
+import { Star, Check } from "lucide-react";
 
 import { GameContext } from "../context/GameProvider";
 import type { GameMode } from "../types/game";
@@ -49,7 +49,7 @@ const ResultsPage = () => {
     <main className="results-layout fade-in">
       <div className="results-card">
         <div className="results-icon-box">
-          <Trophy size={32} strokeWidth={1.75} />
+          <Star size={32} strokeWidth={1.75} />
         </div>
 
         <div className="results-heading">

@@ -1,6 +1,6 @@
 import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
-import { Play } from "lucide-react";
+import { Rocket } from "lucide-react";
 
 import { GameContext } from "../../../context/GameProvider";
 import "./PlayButton.css";
@@ -27,7 +27,7 @@ const PlayButton = () => {
       className={`play-button play-button--${gameMode}`}
       aria-label="Comenzar partida"
     >
-      <Play size={18} fill="currentColor" strokeWidth={1} />
+      <Rocket size={17} strokeWidth={2} />
       <span>Comenzar Partida</span>
     </button>
   );

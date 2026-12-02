@@ -12,7 +12,8 @@ const MultipleChoiceForm = () => {
     throw new Error("MultipleChoiceForm must be used inside GameProvider");
   }
 
-  const { options, submitAnswer, isAnswering, feedback } = gameState;
+  const { options, submitAnswer, isAnswering, feedback, gameMode } = gameState;
+  const isCapitals = gameMode === "capitals";
 
   const chooseAnswer = (optionText: string) => {
     setChosenOption(optionText);
@@ -20,16 +21,20 @@ const MultipleChoiceForm = () => {
   };
 
   return (
-    <div className="multiple-choice-grid" role="group" aria-label="Opciones de respuesta">
+    <div
+      className={`multiple-choice-grid ${isCapitals ? "multiple-choice-grid--capitals" : ""}`}
+      role="group"
+      aria-label="Opciones de respuesta"
+    >
       {options.map((optionText, optionIndex) => {
         const isChosen = chosenOption === optionText;
-        const optionLetter = optionLetters[optionIndex] || String(optionIndex + 1);
+        const optionLetter = optionLetters[optionIndex] ?? String(optionIndex + 1);
 
         let answerStateClass = "";
         if (isChosen && isAnswering) {
-          if (feedback === "correct") answerStateClass = "choice-correct";
+          if (feedback === "correct")   answerStateClass = "choice-correct";
           else if (feedback === "incorrect") answerStateClass = "choice-incorrect";
-          else answerStateClass = "choice-selected";
+          else                          answerStateClass = "choice-selected";
         }
 
         return (

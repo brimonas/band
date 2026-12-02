@@ -1,5 +1,5 @@
 import type { GameMode } from "../../../../types/game";
-import { ListChecks, Keyboard, Landmark, Check } from "lucide-react";
+import { Layers, PencilLine, MapPin, Check } from "lucide-react";
 import "./ModeButton.css";
 
 interface ModeButtonProps {
@@ -15,23 +15,23 @@ const gameModeMetadata: Record<
   {
     category: string;
     feature: string;
-    icon: typeof ListChecks;
+    icon: typeof Layers;
   }
 > = {
   "multiple-choice": {
     category: "Opciones",
     feature: "4 alternativas por bandera",
-    icon: ListChecks,
+    icon: Layers,
   },
   hard: {
     category: "Escritura",
     feature: "Sin pistas, respuesta libre",
-    icon: Keyboard,
+    icon: PencilLine,
   },
   capitals: {
     category: "Capitales",
     feature: "Geografía y ciudades del mundo",
-    icon: Landmark,
+    icon: MapPin,
   },
 };
 

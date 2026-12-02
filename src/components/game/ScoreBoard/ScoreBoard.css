@@ -1,14 +1,14 @@
 .game-stat {
-  min-width: 106px;
-  padding: 8px 13px;
+  padding: 8px 14px;
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  color: var(--blue);
-  background: white;
-  box-shadow: 0 4px 12px rgba(27, 57, 65, 0.04);
+  gap: 8px;
+  border: 1px solid var(--border-mid);
+  border-radius: var(--r-md);
+  color: var(--violet-bright);
+  background: var(--void-3);
+  box-shadow: var(--shadow-sm);
+  white-space: nowrap;
 }
 
 .game-stat__icon {
@@ -20,29 +20,28 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0;
 }
 
 .game-stat__label {
-  color: var(--muted);
-  font-size: 0.66rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   line-height: 1.1;
   text-transform: uppercase;
 }
 
 .game-stat__value {
-  color: var(--ink);
-  font-size: 1.1rem;
-  font-weight: 900;
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 700;
   line-height: 1.2;
+  font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 420px) {
   .game-stat {
-    min-width: 94px;
     padding: 7px 10px;
-    gap: 7px;
+    gap: 6px;
   }
 }

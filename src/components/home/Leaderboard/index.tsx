@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { Trophy } from "lucide-react";
+import { Medal } from "lucide-react";
 
 import { GameContext } from "../../../context/GameProvider";
 import { getLeaderboardByMode } from "../../../services/leaderboardStorage";
@@ -35,7 +35,7 @@ const Leaderboard = () => {
 
       {rankedPlayers.length === 0 ? (
         <div className="leaderboard-empty">
-          <Trophy size={32} strokeWidth={1.5} className="leaderboard-empty__icon" />
+          <Medal size={32} strokeWidth={1.5} className="leaderboard-empty__icon" />
           <p className="leaderboard-empty__text">
             No hay puntuaciones registradas en {gameModeLabels[gameMode]}.
           </p>

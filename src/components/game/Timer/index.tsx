@@ -1,8 +1,8 @@
 import { useContext } from "react";
-import { Timer as TimerIcon } from "lucide-react";
-
 import { GameContext } from "../../../context/GameProvider";
 import "./Timer.css";
+
+const TOTAL_TIME = 60;
 
 const Timer = () => {
   const gameState = useContext(GameContext);
@@ -12,17 +12,26 @@ const Timer = () => {
   }
 
   const { timeLeft } = gameState;
-  const isTimeCritical = timeLeft <= 10;
+
+  const pct = Math.max(0, (timeLeft / TOTAL_TIME) * 100);
+  const isCritical = timeLeft <= 10;
+  const isWarning  = timeLeft <= 20 && timeLeft > 10;
 
   return (
     <div
-      className={`game-stat timer-stat ${isTimeCritical ? "is-warning" : ""}`}
+      className={`timer-bar-wrap ${isCritical ? "is-critical" : ""} ${isWarning ? "is-warning" : ""}`}
+      role="timer"
       aria-label={`Tiempo restante: ${timeLeft} segundos`}
     >
-      <TimerIcon size={16} strokeWidth={2} className="game-stat__icon" />
-      <div className="game-stat__details">
-        <span className="game-stat__label">Tiempo</span>
-        <strong className="game-stat__value">{timeLeft}s</strong>
+      <div className="timer-bar-row">
+        <span className="timer-bar-label">Tiempo</span>
+        <span className="timer-bar-value">{timeLeft}s</span>
+      </div>
+      <div className="timer-bar-track">
+        <div
+          className="timer-bar-fill"
+          style={{ width: `${pct}%` }}
+        />
       </div>
     </div>
   );

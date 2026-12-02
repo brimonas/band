@@ -1,15 +1,17 @@
 .back-to-menu-btn {
   width: 100%;
   min-height: 48px;
-  padding: 12px 17px;
-  border: 1px solid var(--line);
-  border-radius: var(--curve-sm);
-  color: var(--ink);
-  background: white;
-  font-size: 0.91rem;
+  padding: 12px 18px;
+  border: 1px solid var(--border-mid);
+  border-radius: var(--r-md);
+  color: var(--text-soft);
+  background: var(--void-3);
+  font-size: 0.9rem;
+  font-weight: 500;
 }
 
 .back-to-menu-btn:hover {
-  border-color: var(--line-strong);
-  background: var(--canvas);
+  border-color: var(--border-strong);
+  background: var(--void-4);
+  color: var(--text);
 }

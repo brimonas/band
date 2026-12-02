@@ -7,28 +7,28 @@
   width: min(100%, 480px);
   min-height: 48px;
   margin: 0 auto;
-  padding: 10px 16px;
+  padding: 11px 18px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 9px;
   border: 1px solid transparent;
-  border-radius: var(--curve-pill);
-  font-size: 0.92rem;
-  font-weight: 800;
-  animation: feedback-arrive 240ms ease-out both;
+  border-radius: var(--r-pill);
+  font-size: 0.9rem;
+  font-weight: 600;
+  animation: feedback-arrive 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .feedback-correct {
-  border-color: #b7dfca;
-  color: #216b55;
-  background: var(--green-pale);
+  border-color: rgba(16, 185, 129, 0.4);
+  color: var(--emerald);
+  background: var(--emerald-pale);
 }
 
 .feedback-incorrect {
-  border-color: #f0c4b8;
-  color: #a74d38;
-  background: var(--coral-pale);
+  border-color: rgba(244, 63, 94, 0.4);
+  color: var(--rose);
+  background: var(--rose-pale);
 }
 
 .feedback-icon {
@@ -42,10 +42,10 @@
 @keyframes feedback-arrive {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(8px) scale(0.97);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }

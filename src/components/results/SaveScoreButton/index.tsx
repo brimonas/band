@@ -1,4 +1,4 @@
-import { Bookmark } from "lucide-react";
+import { BookmarkCheck } from "lucide-react";
 import "./SaveScoreButton.css";
 
 interface SaveScoreButtonProps {
@@ -14,7 +14,7 @@ const SaveScoreButton = ({ onSave, disabled }: SaveScoreButtonProps) => {
       disabled={disabled}
       className="save-score-btn"
     >
-      <Bookmark size={16} strokeWidth={2} />
+      <BookmarkCheck size={16} strokeWidth={2} />
       <span>Guardar en la Tabla</span>
     </button>
   );

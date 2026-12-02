@@ -1,167 +1,183 @@
 .game-layout {
-  width: min(100% - 48px, 900px);
-  min-height: calc(100vh - 132px);
+  width: min(100% - 48px, 1060px);
+  min-height: calc(100vh - 100px);
   margin: 0 auto;
-  padding: 30px 0 54px;
+  padding: 28px 0 56px;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
-  gap: 27px;
+  gap: 26px;
 }
 
+/* ── Top HUD ── */
 .game-top-bar {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
-  gap: 18px;
-  padding: 0 0 18px;
-  border-bottom: 1px solid var(--line);
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
 }
 
 .game-exit-btn {
-  width: fit-content;
-  padding: 10px 15px 10px 11px;
-  border: 1px solid var(--line);
-  border-radius: var(--curve-pill);
-  color: var(--ink-soft);
-  background: rgba(255, 255, 255, 0.72);
-  font-size: 0.88rem;
+  padding: 9px 16px 9px 11px;
+  border: 1px solid var(--border-mid);
+  border-radius: var(--r-pill);
+  color: var(--text-soft);
+  background: var(--void-3);
+  font-size: 0.84rem;
+  font-weight: 500;
 }
 
 .game-exit-btn:hover {
-  border-color: var(--line-strong);
-  background: white;
-  color: var(--ink);
+  border-color: var(--border-strong);
+  background: var(--void-4);
+  color: var(--text);
 }
 
 .game-mode-indicator {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 9px 14px;
+  gap: 7px;
+  padding: 8px 14px;
   border: 1px solid transparent;
-  border-radius: var(--curve-pill);
-  font-size: 0.82rem;
-  font-weight: 800;
-  letter-spacing: 0.01em;
+  border-radius: var(--r-pill);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  justify-self: center;
 }
 
 .mode-theme--multiple-choice {
-  color: var(--blue-deep);
-  border-color: #bfdee4;
-  background: var(--blue-pale);
+  color: var(--violet-bright);
+  border-color: rgba(139, 92, 246, 0.35);
+  background: var(--violet-pale);
 }
 
 .mode-theme--hard {
-  color: #9f5039;
-  border-color: #f3c6b7;
-  background: var(--coral-pale);
+  color: var(--magenta);
+  border-color: rgba(232, 121, 249, 0.35);
+  background: var(--magenta-pale);
 }
 
 .mode-theme--capitals {
-  color: #4b6828;
-  border-color: #d8e6a8;
-  background: var(--lime-pale);
+  color: var(--emerald);
+  border-color: rgba(16, 185, 129, 0.35);
+  background: var(--emerald-pale);
 }
 
-.game-hud-group {
+.game-hud-right {
   display: flex;
+  align-items: center;
   justify-content: flex-end;
-  gap: 9px;
+  gap: 16px;
 }
 
-.game-question-header {
+/* ── Side-by-side arena ── */
+.game-arena {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.game-arena-left {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 9px;
+  gap: 16px;
+}
+
+.game-arena-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-self: center;
+}
+
+.game-question-label {
+  font-family: "Syne", sans-serif;
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1.05rem, 2.5vw, 1.4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
   text-align: center;
 }
 
-.game-question-title {
-  margin: 0;
-  color: var(--ink);
-  font-size: clamp(1.35rem, 3.4vw, 2rem);
-  font-weight: 850;
-  letter-spacing: -0.055em;
-}
-
-.game-question-sub {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-
+/* ── Capitals challenge ── */
 .capital-challenge-card {
-  width: min(100%, 620px);
-  margin: 8px auto;
-  padding: 38px 28px;
+  width: min(100%, 660px);
+  margin: 0 auto;
+  padding: 42px 32px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
-  border: 1px solid #d6e3aa;
-  border-radius: var(--curve-lg);
+  gap: 16px;
+  border: 1px solid var(--border-mid);
+  border-radius: var(--r-xl);
   background:
-    radial-gradient(circle at 100% 0%, rgba(209, 230, 109, 0.28), transparent 15rem),
-    var(--paper);
-  box-shadow: var(--shadow-card);
+    radial-gradient(circle at 90% 10%, rgba(16, 185, 129, 0.1) 0%, transparent 50%),
+    var(--void-2);
+  box-shadow: var(--shadow-md);
   text-align: center;
 }
 
 .capital-challenge-kicker {
-  color: #59752e;
-  font-size: 0.72rem;
-  font-weight: 850;
-  letter-spacing: 0.14em;
+  color: var(--emerald);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
 }
 
 .capital-question {
+  font-family: "Syne", sans-serif;
   margin: 0;
-  color: var(--ink);
-  font-size: clamp(1.5rem, 4vw, 2.2rem);
-  font-weight: 850;
-  letter-spacing: -0.055em;
-  line-height: 1.22;
+  color: var(--text);
+  font-size: clamp(1.4rem, 3.6vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
 }
 
 .capital-country-name {
   display: block;
-  margin-top: 6px;
-  color: var(--blue);
+  margin-top: 8px;
+  background: linear-gradient(130deg, var(--violet-bright), var(--magenta));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-@media (max-width: 640px) {
+/* ── Responsive ── */
+@media (max-width: 720px) {
   .game-layout {
-    width: min(100% - 32px, 900px);
+    width: min(100% - 32px, 1060px);
     min-height: auto;
-    padding-top: 20px;
-    gap: 23px;
+    padding-top: 18px;
+    gap: 20px;
+  }
+
+  .game-arena {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .game-arena-right {
+    align-self: auto;
   }
 
   .game-top-bar {
-    grid-template-columns: 1fr auto;
-    gap: 11px;
+    grid-template-columns: auto auto;
+    grid-template-rows: auto auto;
+    gap: 10px;
   }
 
-  .game-exit-btn {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .game-mode-indicator {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .game-hud-group {
-    grid-column: 1 / -1;
-    justify-content: space-between;
-  }
+  .game-exit-btn   { grid-column: 1; grid-row: 1; }
+  .game-mode-indicator { grid-column: 2; grid-row: 1; justify-self: end; }
+  .game-hud-right  { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; }
 
   .capital-challenge-card {
-    padding: 30px 20px;
+    padding: 28px 20px;
   }
 }

@@ -2,19 +2,19 @@
   width: 100%;
   min-height: 48px;
   padding: 12px 18px;
-  border: 1px solid #256b57;
-  border-radius: var(--curve-sm);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  border-radius: var(--r-md);
   color: white;
-  background: var(--green);
-  font-size: 0.92rem;
+  background: var(--emerald);
+  font-size: 0.9rem;
+  font-weight: 700;
 }
 
 .save-score-btn:hover:not(:disabled) {
-  border-color: #216b55;
-  background: #246d58;
-  box-shadow: 0 7px 15px rgba(47, 128, 105, 0.17);
+  background: #0ea571;
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
 }
 
 .save-score-btn:disabled {
-  opacity: 0.5;
+  opacity: 0.4;
 }
