@@ -1,22 +1,16 @@
 .play-again-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
   width: 100%;
-  padding: 12px 20px;
-  font-family: var(--font-heading);
-  font-size: 0.95rem;
-  font-weight: 600;
-  background: var(--color-accent-orange);
-  color: #ffffff;
-  border: none;
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  cursor: pointer;
-  transition: background-color 0.15s ease;
+  min-height: 48px;
+  padding: 12px 17px;
+  border: 1px solid var(--blue);
+  border-radius: var(--curve-sm);
+  color: white;
+  background: var(--blue);
+  font-size: 0.91rem;
 }
 
 .play-again-btn:hover {
-  background: var(--color-accent-orange-hover);
+  border-color: var(--blue-deep);
+  background: var(--blue-deep);
+  box-shadow: 0 7px 15px rgba(23, 107, 135, 0.18);
 }

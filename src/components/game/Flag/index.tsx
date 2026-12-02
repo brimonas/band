@@ -3,13 +3,13 @@ import { GameContext } from "../../../context/GameProvider";
 import "./Flag.css";
 
 const Flag = () => {
-  const context = useContext(GameContext);
+  const gameState = useContext(GameContext);
 
-  if (!context) {
+  if (!gameState) {
     throw new Error("Flag must be used inside GameProvider");
   }
 
-  const { currentCountry, loading } = context;
+  const { currentCountry, loading } = gameState;
 
   if (loading || !currentCountry) {
     return (

@@ -5,22 +5,22 @@ export const generateMultipleChoiceQuestion = (
   countries: Country[]
 ): MultipleChoiceQuestion => {
   // Elegir país correcto
-  const correctCountry = getRandomCountry(countries);
+  const targetCountry = getRandomCountry(countries);
 
   // Elegir 3 países incorrectos
-  const wrongCountries = shuffle(
-    countries.filter((country) => country.name !== correctCountry.name)
+  const distractorCountries = shuffle(
+    countries.filter((country) => country.name !== targetCountry.name)
   ).slice(0, 3);
 
   // Crear y mezclar las opciones
-  const options = shuffle([
-    correctCountry.name,
-    ...wrongCountries.map((country) => country.name),
+  const answerOptions = shuffle([
+    targetCountry.name,
+    ...distractorCountries.map((country) => country.name),
   ]);
 
   // Devolver la pregunta
   return {
-    country: correctCountry,
-    options,
+    country: targetCountry,
+    options: answerOptions,
   };
 };

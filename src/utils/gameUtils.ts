@@ -1,19 +1,22 @@
 import type { Country } from "../types/game";
 
-export const getRandomCountry = (countries: Country[]): Country => {
-  const randomIndex = Math.floor(Math.random() * countries.length);
+export const getRandomCountry = (countryList: Country[]): Country => {
+  const randomPosition = Math.floor(Math.random() * countryList.length);
 
-  return countries[randomIndex];
+  return countryList[randomPosition];
 };
 
-export const shuffle = <T>(array: T[]): T[] => {
-  const shuffled = [...array];
+export const shuffle = <T>(items: T[]): T[] => {
+  const shuffledItems = [...items];
 
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+  for (let position = shuffledItems.length - 1; position > 0; position--) {
+    const swapPosition = Math.floor(Math.random() * (position + 1));
 
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    [shuffledItems[position], shuffledItems[swapPosition]] = [
+      shuffledItems[swapPosition],
+      shuffledItems[position],
+    ];
   }
 
-  return shuffled;
+  return shuffledItems;
 };

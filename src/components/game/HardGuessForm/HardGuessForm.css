@@ -1,95 +1,69 @@
 .hard-guess-form {
+  width: min(100%, 530px);
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  width: 100%;
-  max-width: 500px;
-  margin: 0 auto;
+  gap: 13px;
 }
 
 .hard-guess-input {
   width: 100%;
-  padding: 14px 18px;
-  font-family: var(--font-body);
-  font-size: 1.05rem;
-  background: #ffffff;
-  border: 1.5px solid var(--border-light);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  color: var(--color-dark);
-  transition: border-color 0.15s ease;
-}
-
-.hard-guess-input:focus {
-  outline: none;
-  border-color: var(--color-dark);
+  padding: 16px 19px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--curve-sm);
+  background: var(--paper);
+  box-shadow: 0 5px 16px rgba(27, 57, 65, 0.045);
+  font-size: 1rem;
 }
 
 .hard-buttons-row {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 10px;
   width: 100%;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 10px;
+}
+
+.hard-btn-submit,
+.hard-btn-skip {
+  min-height: 49px;
+  padding: 11px 17px;
+  border-radius: var(--curve-sm);
 }
 
 .hard-btn-submit {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px 20px;
-  font-family: var(--font-heading);
-  font-size: 1rem;
-  font-weight: 600;
-  background: var(--color-accent-orange);
-  color: #ffffff;
-  border: none;
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  transition: background-color 0.15s ease;
+  color: white;
+  background: var(--blue);
 }
 
 .hard-btn-submit:hover:not(:disabled) {
-  background: var(--color-accent-orange-hover);
+  background: var(--blue-deep);
+  box-shadow: var(--shadow-lift);
 }
 
 .hard-btn-skip {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 12px 16px;
-  font-family: var(--font-heading);
-  font-size: 0.92rem;
-  font-weight: 500;
-  background: var(--bg-card);
-  color: var(--text-secondary);
-  border: 1.5px solid var(--border-light);
-  border-radius: var(--radius-md);
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  background: white;
 }
 
 .hard-btn-skip:hover:not(:disabled) {
-  background: var(--bg-subtle);
-  border-color: var(--border-strong);
-  color: var(--color-dark);
+  border-color: var(--line-strong);
+  background: var(--canvas-deep);
 }
 
 .skip-penalty {
-  font-size: 0.76rem;
-  color: var(--text-muted);
+  color: var(--muted);
+  font-size: 0.77rem;
 }
 
 .hard-helper-text {
-  font-family: var(--font-body);
-  font-size: 0.85rem;
-  color: var(--text-muted);
+  color: var(--muted);
+  font-size: 0.84rem;
   text-align: center;
 }
 
 .hard-helper-text strong {
-  font-family: var(--font-heading);
-  color: var(--color-dark);
-  font-weight: 600;
+  color: var(--ink);
 }
 
 @media (max-width: 500px) {

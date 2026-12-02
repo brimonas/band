@@ -5,16 +5,14 @@ import {
   type ReactNode,
 } from "react";
 
-import type { Country, GameMode } from "../types/game";
+import type { Country, CountryCapital, GameMode } from "../types/game";
 import { getCountries } from "../services/countriesApi";
-import { generateMultipleChoiceQuestion } from "../modes/multipleChoice";
-import { getRandomCountry } from "../utils/gameUtils";
-import type { CountryCapital } from "../types/game";
 import { getCountriesWithCapitals } from "../services/capitalsApi";
 import { generateCapitalsQuestion } from "../modes/capitals";
+import { generateMultipleChoiceQuestion } from "../modes/multipleChoice";
+import { getRandomCountry } from "../utils/gameUtils";
 
-type GameStatus = "idle" | "playing" | "finished";
-
+type SessionStatus = "idle" | "playing" | "finished";
 type AnswerFeedback = "correct" | "incorrect" | null;
 
 interface GameContextType {
@@ -24,18 +22,15 @@ interface GameContextType {
   score: number;
   loading: boolean;
   gameMode: GameMode;
-
   timeLeft: number;
-  gameStatus: GameStatus;
+  gameStatus: SessionStatus;
   feedback: AnswerFeedback;
   isAnswering: boolean;
-
   countriesWithCapitals: CountryCapital[];
   currentCapitalCountry: CountryCapital | null;
-
   startGame: () => void;
   nextQuestion: () => void;
-  submitAnswer: (answer: string) => void;
+  submitAnswer: (answerText: string) => void;
   setGameMode: (mode: GameMode) => void;
   skipQuestion: () => void;
 }
@@ -49,172 +44,160 @@ interface GameProviderProps {
 }
 
 const GameProvider = ({ children }: GameProviderProps) => {
-  const [countries, setCountries] = useState<Country[]>([]);
-  const [currentCountry, setCurrentCountry] = useState<Country | null>(null);
-  const [options, setOptions] = useState<string[]>([]);
-
-  const [score, setScore] = useState(0);
-  const [loading, setLoading] = useState(true);
-  const [gameMode, setGameMode] = useState<GameMode>("multiple-choice");
-
-  const [timeLeft, setTimeLeft] = useState(60);
-  const [countriesWithCapitals, setCountriesWithCapitals] =
-    useState<CountryCapital[]>([]);
-
-  const [currentCapitalCountry, setCurrentCapitalCountry] =
+  const [countryCatalog, setCountryCatalog] = useState<Country[]>([]);
+  const [activeCountry, setActiveCountry] = useState<Country | null>(null);
+  const [answerOptions, setAnswerOptions] = useState<string[]>([]);
+  const [points, setPoints] = useState(0);
+  const [isLoading, setIsLoading] = useState(true);
+  const [activeMode, setActiveMode] = useState<GameMode>("multiple-choice");
+  const [secondsRemaining, setSecondsRemaining] = useState(60);
+  const [capitalCatalog, setCapitalCatalog] = useState<CountryCapital[]>([]);
+  const [activeCapitalCountry, setActiveCapitalCountry] =
     useState<CountryCapital | null>(null);
-
-  const [gameStatus, setGameStatus] =
-    useState<GameStatus>("idle");
-
-  const [feedback, setFeedback] =
+  const [sessionStatus, setSessionStatus] = useState<SessionStatus>("idle");
+  const [answerFeedback, setAnswerFeedback] =
     useState<AnswerFeedback>(null);
+  const [isAnswerLocked, setIsAnswerLocked] = useState(false);
 
-  const [isAnswering, setIsAnswering] = useState(false);
-  const skipQuestion = () => {
-    if (gameStatus !== "playing" || isAnswering || !currentCountry) {
+  const advanceQuestion = () => {
+    if (countryCatalog.length === 0) {
       return;
     }
 
-    setScore((previousScore) => Math.max(0, previousScore - 1));
-    nextQuestion();
-  };
-
-  // Traer países
-  useEffect(() => {
-    const loadCountries = async () => {
-      try {
-        const countries = await getCountries();
-        setCountries(countries);
-      } catch (error) {
-        console.error(error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadCountries();
-  }, []);
-
-  useEffect(() => {
-    const loadCapitals = async () => {
-      try {
-        const countries = await getCountriesWithCapitals();
-        setCountriesWithCapitals(countries);
-      } catch (error) {
-        console.error(error);
-      }
-    };
-
-    loadCapitals();
-  }, []);
-  // Generar una nueva pregunta
-  const nextQuestion = () => {
-    if (countries.length === 0) {
-      return;
-    }
-
-    switch (gameMode) {
+    switch (activeMode) {
       case "multiple-choice": {
-        const question = generateMultipleChoiceQuestion(countries);
+        const generatedQuestion =
+          generateMultipleChoiceQuestion(countryCatalog);
 
-        setCurrentCountry(question.country);
-        setOptions(question.options);
-        setCurrentCapitalCountry(null);
+        setActiveCountry(generatedQuestion.country);
+        setAnswerOptions(generatedQuestion.options);
+        setActiveCapitalCountry(null);
         break;
       }
 
       case "hard": {
-        const country = getRandomCountry(countries);
+        const selectedCountry = getRandomCountry(countryCatalog);
 
-        setCurrentCountry(country);
-        setOptions([]);
-        setCurrentCapitalCountry(null);
+        setActiveCountry(selectedCountry);
+        setAnswerOptions([]);
+        setActiveCapitalCountry(null);
         break;
       }
 
       case "capitals": {
-        if (countriesWithCapitals.length < 4) return;
+        if (capitalCatalog.length < 4) return;
 
-        const question = generateCapitalsQuestion(countriesWithCapitals);
+        const generatedQuestion = generateCapitalsQuestion(capitalCatalog);
 
-        setCurrentCountry(null);
-        setCurrentCapitalCountry(question.country);
-        setOptions(question.options);
+        setActiveCountry(null);
+        setActiveCapitalCountry(generatedQuestion.country);
+        setAnswerOptions(generatedQuestion.options);
         break;
       }
     }
   };
 
-  // Comenzar una nueva partida
-  const startGame = () => {
-    setScore(0);
-    setTimeLeft(60);
-    setFeedback(null);
-    setIsAnswering(false);
+  const skipCurrentQuestion = () => {
+    if (
+      sessionStatus !== "playing" ||
+      isAnswerLocked ||
+      !activeCountry
+    ) {
+      return;
+    }
 
-    nextQuestion();
-
-    setGameStatus("playing");
+    setPoints((previousPoints) => Math.max(0, previousPoints - 1));
+    advanceQuestion();
   };
 
-  // Timer
   useEffect(() => {
-    if (gameStatus !== "playing") {
+    const fetchCountryCatalog = async () => {
+      try {
+        const fetchedCountries = await getCountries();
+        setCountryCatalog(fetchedCountries);
+      } catch (error) {
+        console.error(error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchCountryCatalog();
+  }, []);
+
+  useEffect(() => {
+    const fetchCapitalCatalog = async () => {
+      try {
+        const fetchedCountries = await getCountriesWithCapitals();
+        setCapitalCatalog(fetchedCountries);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchCapitalCatalog();
+  }, []);
+
+  const beginSession = () => {
+    setPoints(0);
+    setSecondsRemaining(60);
+    setAnswerFeedback(null);
+    setIsAnswerLocked(false);
+    advanceQuestion();
+    setSessionStatus("playing");
+  };
+
+  useEffect(() => {
+    if (sessionStatus !== "playing") {
       return;
     }
 
-    if (timeLeft <= 0) {
-      setGameStatus("finished");
+    if (secondsRemaining <= 0) {
+      setSessionStatus("finished");
       return;
     }
 
-    const interval = setInterval(() => {
-      setTimeLeft((previousTime) => previousTime - 1);
+    const timerId = setInterval(() => {
+      setSecondsRemaining((remainingSeconds) => remainingSeconds - 1);
     }, 1000);
 
-    return () => clearInterval(interval);
-  }, [gameStatus, timeLeft]);
+    return () => clearInterval(timerId);
+  }, [sessionStatus, secondsRemaining]);
 
-  // Responder pregunta
-  const submitAnswer = (answer: string) => {
-    if (gameStatus !== "playing" || isAnswering) {
+  const checkAnswer = (answerText: string) => {
+    if (sessionStatus !== "playing" || isAnswerLocked) {
       return;
     }
 
-    const normalizeAnswer = (value: string) =>
-      value.trim().toLocaleLowerCase();
+    const normalizeText = (text: string) =>
+      text.trim().toLocaleLowerCase();
 
-    let correctAnswer: string | null = null;
-
-    if (gameMode === "capitals") {
-      correctAnswer = currentCapitalCountry?.capital ?? null;
-    } else {
-      correctAnswer = currentCountry?.name ?? null;
-    }
+    const correctAnswer =
+      activeMode === "capitals"
+        ? activeCapitalCountry?.capital
+        : activeCountry?.name;
 
     if (!correctAnswer) {
       return;
     }
 
-    const isCorrect =
-      normalizeAnswer(answer) === normalizeAnswer(correctAnswer);
+    const isCorrect = normalizeText(answerText) === normalizeText(correctAnswer);
 
-    setIsAnswering(true);
+    setIsAnswerLocked(true);
 
     if (isCorrect) {
-      setScore((previousScore) => previousScore + 1);
-      setFeedback("correct");
+      setPoints((previousPoints) => previousPoints + 1);
+      setAnswerFeedback("correct");
     } else {
-      setFeedback("incorrect");
+      setAnswerFeedback("incorrect");
     }
 
     setTimeout(() => {
-      setFeedback(null);
-      setIsAnswering(false);
+      setAnswerFeedback(null);
+      setIsAnswerLocked(false);
 
       if (isCorrect) {
-        nextQuestion();
+        advanceQuestion();
       }
     }, 500);
   };
@@ -222,26 +205,23 @@ const GameProvider = ({ children }: GameProviderProps) => {
   return (
     <GameContext.Provider
       value={{
-        countries,
-        currentCountry,
-        options,
-        score,
-        loading,
-        gameMode,
-
-        timeLeft,
-        gameStatus,
-        feedback,
-        isAnswering,
-
-        countriesWithCapitals,
-        currentCapitalCountry,
-
-        startGame,
-        nextQuestion,
-        submitAnswer,
-        setGameMode,
-        skipQuestion
+        countries: countryCatalog,
+        currentCountry: activeCountry,
+        options: answerOptions,
+        score: points,
+        loading: isLoading,
+        gameMode: activeMode,
+        timeLeft: secondsRemaining,
+        gameStatus: sessionStatus,
+        feedback: answerFeedback,
+        isAnswering: isAnswerLocked,
+        countriesWithCapitals: capitalCatalog,
+        currentCapitalCountry: activeCapitalCountry,
+        startGame: beginSession,
+        nextQuestion: advanceQuestion,
+        submitAnswer: checkAnswer,
+        setGameMode: setActiveMode,
+        skipQuestion: skipCurrentQuestion,
       }}
     >
       {children}

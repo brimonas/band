@@ -5,18 +5,18 @@ import { GameContext } from "../../../context/GameProvider";
 import "./Timer.css";
 
 const Timer = () => {
-  const context = useContext(GameContext);
+  const gameState = useContext(GameContext);
 
-  if (!context) {
+  if (!gameState) {
     throw new Error("Timer must be used inside GameProvider");
   }
 
-  const { timeLeft } = context;
-  const isWarning = timeLeft <= 10;
+  const { timeLeft } = gameState;
+  const isTimeCritical = timeLeft <= 10;
 
   return (
     <div
-      className={`game-stat timer-stat ${isWarning ? "is-warning" : ""}`}
+      className={`game-stat timer-stat ${isTimeCritical ? "is-warning" : ""}`}
       aria-label={`Tiempo restante: ${timeLeft} segundos`}
     >
       <TimerIcon size={16} strokeWidth={2} className="game-stat__icon" />

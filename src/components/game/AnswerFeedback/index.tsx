@@ -5,33 +5,33 @@ import { GameContext } from "../../../context/GameProvider";
 import "./AnswerFeedback.css";
 
 const AnswerFeedback = () => {
-  const context = useContext(GameContext);
+  const gameState = useContext(GameContext);
 
-  if (!context) {
+  if (!gameState) {
     throw new Error("AnswerFeedback must be used inside GameProvider");
   }
 
-  const { feedback } = context;
+  const { feedback } = gameState;
 
   if (!feedback) {
     return <div className="answer-feedback-spacer" aria-hidden="true" />;
   }
 
-  const isCorrect = feedback === "correct";
+  const answerWasCorrect = feedback === "correct";
 
   return (
     <div
-      className={`answer-feedback ${isCorrect ? "feedback-correct" : "feedback-incorrect"}`}
+      className={`answer-feedback ${answerWasCorrect ? "feedback-correct" : "feedback-incorrect"}`}
       role="status"
       aria-live="polite"
     >
-      {isCorrect ? (
+      {answerWasCorrect ? (
         <CheckCircle2 size={18} strokeWidth={2.5} className="feedback-icon" />
       ) : (
         <XCircle size={18} strokeWidth={2.5} className="feedback-icon" />
       )}
       <span className="feedback-text">
-        {isCorrect ? "Respuesta correcta (+1 punto)" : "Respuesta incorrecta"}
+        {answerWasCorrect ? "Respuesta correcta (+1 punto)" : "Respuesta incorrecta"}
       </span>
     </div>
   );

@@ -1,28 +1,20 @@
 .save-score-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
   width: 100%;
-  padding: 12px 20px;
-  font-family: var(--font-heading);
-  font-size: 0.95rem;
-  font-weight: 600;
-  background: var(--color-accent-green);
-  color: #ffffff;
-  border: none;
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  cursor: pointer;
-  transition: background-color 0.15s ease;
+  min-height: 48px;
+  padding: 12px 18px;
+  border: 1px solid #256b57;
+  border-radius: var(--curve-sm);
+  color: white;
+  background: var(--green);
+  font-size: 0.92rem;
 }
 
 .save-score-btn:hover:not(:disabled) {
-  background: var(--color-accent-green-hover);
+  border-color: #216b55;
+  background: #246d58;
+  box-shadow: 0 7px 15px rgba(47, 128, 105, 0.17);
 }
 
 .save-score-btn:disabled {
   opacity: 0.5;
-  cursor: not-allowed;
-  box-shadow: none;
 }

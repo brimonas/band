@@ -10,7 +10,7 @@ interface ModeButtonProps {
   onClick: () => void;
 }
 
-const modeMeta: Record<
+const gameModeMetadata: Record<
   GameMode,
   {
     category: string;
@@ -42,8 +42,8 @@ const ModeButton = ({
   selected,
   onClick,
 }: ModeButtonProps) => {
-  const meta = modeMeta[mode];
-  const IconComponent = meta.icon;
+  const modeDetails = gameModeMetadata[mode];
+  const ModeIcon = modeDetails.icon;
 
   return (
     <button
@@ -55,7 +55,7 @@ const ModeButton = ({
     >
       <div className="mode-card__header">
         <div className="mode-card__icon-box">
-          <IconComponent size={20} strokeWidth={2} />
+          <ModeIcon size={20} strokeWidth={2} />
         </div>
         <div className="mode-card__radio" aria-hidden="true">
           {selected && <Check size={12} strokeWidth={3} />}
@@ -63,13 +63,13 @@ const ModeButton = ({
       </div>
 
       <div className="mode-card__body">
-        <span className="mode-card__category">{meta.category}</span>
+        <span className="mode-card__category">{modeDetails.category}</span>
         <h3 className="mode-card__title">{title}</h3>
         <p className="mode-card__desc">{description}</p>
       </div>
 
       <div className="mode-card__footer">
-        <span className="mode-card__feature">{meta.feature}</span>
+        <span className="mode-card__feature">{modeDetails.feature}</span>
       </div>
     </button>
   );

@@ -1,110 +1,102 @@
 :root {
-  /* Anthropic Brand Identity Guidelines (from SKILLS.md) */
-  /* Main Colors */
-  --color-dark: #141413;
-  --color-light: #faf9f5;
-  --color-mid-gray: #b0aea5;
-  --color-light-gray: #e8e6dc;
-
-  /* Accent Colors */
-  --color-accent-orange: #d97757;
-  --color-accent-orange-hover: #c46445;
-  --color-accent-orange-soft: rgba(217, 119, 87, 0.1);
-
-  --color-accent-blue: #6a9bcc;
-  --color-accent-blue-hover: #5485b5;
-  --color-accent-blue-soft: rgba(106, 155, 204, 0.1);
-
-  --color-accent-green: #788c5d;
-  --color-accent-green-hover: #63754b;
-  --color-accent-green-soft: rgba(120, 140, 93, 0.1);
-
-  /* Functional Tokens */
-  --bg-page: #faf9f5;
-  --bg-card: #ffffff;
-  --bg-subtle: #f5f4ee;
-  --bg-input: #ffffff;
-
-  --text-primary: #141413;
-  --text-secondary: #57564f;
-  --text-muted: #807e75;
-
-  --border-light: #e8e6dc;
-  --border-strong: #b0aea5;
-  --border-focus: #141413;
-
-  /* Typography */
-  --font-heading: 'Poppins', Arial, sans-serif;
-  --font-body: 'Lora', Georgia, serif;
-
-  /* Grounded, natural shadows - no fake neon glows */
-  --shadow-sm: 0 1px 3px rgba(20, 20, 19, 0.05);
-  --shadow-md: 0 4px 12px rgba(20, 20, 19, 0.06);
-  --shadow-lg: 0 12px 28px rgba(20, 20, 19, 0.08);
-
-  /* Radii */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-  --radius-pill: 9999px;
-
-  /* Sizing */
-  font-family: var(--font-body);
-  line-height: 1.6;
-  font-weight: 400;
-  color: var(--text-primary);
-  background-color: var(--bg-page);
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+  color: #172b3a;
+  background: #f2f5f2;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  --ink: #172b3a;
+  --ink-soft: #405565;
+  --muted: #74828a;
+  --paper: #ffffff;
+  --canvas: #f2f5f2;
+  --canvas-deep: #e7eeea;
+  --line: #dce5e1;
+  --line-strong: #b8c9c1;
+  --blue: #176b87;
+  --blue-deep: #0e4d68;
+  --blue-pale: #e3f2f4;
+  --lime: #d1e66d;
+  --lime-pale: #f1f7d8;
+  --coral: #e4775d;
+  --coral-pale: #fff0e9;
+  --green: #2f8069;
+  --green-pale: #e4f3eb;
+  --shadow-card: 0 16px 42px rgba(27, 57, 65, 0.08);
+  --shadow-lift: 0 14px 28px rgba(23, 73, 91, 0.17);
+  --curve-sm: 10px;
+  --curve-md: 18px;
+  --curve-lg: 26px;
+  --curve-pill: 999px;
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-html, body, #root {
+html,
+body,
+#root {
+  min-width: 320px;
+  min-height: 100%;
   margin: 0;
-  padding: 0;
-  min-height: 100vh;
 }
 
 body {
-  color: var(--text-primary);
-  background-color: var(--bg-page);
-  font-family: var(--font-body);
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 82% 4%, rgba(209, 230, 109, 0.22), transparent 28rem),
+    radial-gradient(ellipse at 0% 40%, rgba(23, 107, 135, 0.07), transparent 30rem),
+    var(--canvas);
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-heading);
-  color: var(--color-dark);
-  letter-spacing: -0.015em;
-  line-height: 1.25;
-  margin: 0;
+button,
+input,
+select,
+textarea {
+  font: inherit;
 }
 
-p {
-  margin: 0;
-  color: var(--text-secondary);
+button {
+  cursor: pointer;
 }
 
-button, input, select, textarea {
-  font-family: inherit;
-  font-size: 1rem;
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.56;
+}
+
+input {
+  color: var(--ink);
 }
 
 a {
-  color: var(--color-accent-blue);
+  color: var(--blue);
   text-decoration: none;
-  transition: color 0.15s ease;
-}
-
-a:hover {
-  color: var(--color-accent-blue-hover);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-dark);
-  outline-offset: 2px;
+  outline: 3px solid var(--lime);
+  outline-offset: 3px;
+}
+
+::selection {
+  color: var(--ink);
+  background: var(--lime);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

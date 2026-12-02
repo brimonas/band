@@ -7,15 +7,15 @@ import "./PlayButton.css";
 
 const PlayButton = () => {
   const navigate = useNavigate();
-  const context = useContext(GameContext);
+  const gameState = useContext(GameContext);
 
-  if (!context) {
+  if (!gameState) {
     throw new Error("PlayButton must be used inside GameProvider");
   }
 
-  const { startGame, gameMode } = context;
+  const { startGame, gameMode } = gameState;
 
-  const handlePlay = () => {
+  const beginSelectedGame = () => {
     startGame();
     navigate("/game");
   };
@@ -23,7 +23,7 @@ const PlayButton = () => {
   return (
     <button
       type="button"
-      onClick={handlePlay}
+      onClick={beginSelectedGame}
       className={`play-button play-button--${gameMode}`}
       aria-label="Comenzar partida"
     >

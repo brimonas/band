@@ -10,19 +10,19 @@ interface CapitalsApiResponse {
 }
 
 export const getCountriesWithCapitals = async (): Promise<CountryCapital[]> => {
-  const response = await fetch(API_URL);
+  const apiResponse = await fetch(API_URL);
 
-  if (!response.ok) {
+  if (!apiResponse.ok) {
     throw new Error("No se pudieron cargar los países y sus capitales");
   }
 
-  const result: CapitalsApiResponse = await response.json();
+  const responseBody: CapitalsApiResponse = await apiResponse.json();
 
-  if (result.error) {
-    throw new Error(result.msg);
+  if (responseBody.error) {
+    throw new Error(responseBody.msg);
   }
 
-  return result.data.filter(
-    (country) => country.name.trim() && country.capital.trim()
+  return responseBody.data.filter(
+    (countryRecord) => countryRecord.name.trim() && countryRecord.capital.trim()
   );
 };

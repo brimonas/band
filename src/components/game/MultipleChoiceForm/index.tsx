@@ -2,48 +2,48 @@ import { useContext, useState } from "react";
 import { GameContext } from "../../../context/GameProvider";
 import "./MultipleChoiceForm.css";
 
-const letters = ["A", "B", "C", "D"];
+const optionLetters = ["A", "B", "C", "D"];
 
 const MultipleChoiceForm = () => {
-  const context = useContext(GameContext);
-  const [selectedOption, setSelectedOption] = useState<string | null>(null);
+  const gameState = useContext(GameContext);
+  const [chosenOption, setChosenOption] = useState<string | null>(null);
 
-  if (!context) {
+  if (!gameState) {
     throw new Error("MultipleChoiceForm must be used inside GameProvider");
   }
 
-  const { options, submitAnswer, isAnswering, feedback } = context;
+  const { options, submitAnswer, isAnswering, feedback } = gameState;
 
-  const handleClick = (option: string) => {
-    setSelectedOption(option);
-    submitAnswer(option);
+  const chooseAnswer = (optionText: string) => {
+    setChosenOption(optionText);
+    submitAnswer(optionText);
   };
 
   return (
     <div className="multiple-choice-grid" role="group" aria-label="Opciones de respuesta">
-      {options.map((option, index) => {
-        const isSelected = selectedOption === option;
-        const letter = letters[index] || String(index + 1);
+      {options.map((optionText, optionIndex) => {
+        const isChosen = chosenOption === optionText;
+        const optionLetter = optionLetters[optionIndex] || String(optionIndex + 1);
 
-        let statusClass = "";
-        if (isSelected && isAnswering) {
-          if (feedback === "correct") statusClass = "choice-correct";
-          else if (feedback === "incorrect") statusClass = "choice-incorrect";
-          else statusClass = "choice-selected";
+        let answerStateClass = "";
+        if (isChosen && isAnswering) {
+          if (feedback === "correct") answerStateClass = "choice-correct";
+          else if (feedback === "incorrect") answerStateClass = "choice-incorrect";
+          else answerStateClass = "choice-selected";
         }
 
         return (
           <button
-            key={option}
+            key={optionText}
             type="button"
-            onClick={() => handleClick(option)}
+            onClick={() => chooseAnswer(optionText)}
             disabled={isAnswering}
-            className={`choice-button ${statusClass}`}
+            className={`choice-button ${answerStateClass}`}
           >
             <span className="choice-badge" aria-hidden="true">
-              {letter}
+              {optionLetter}
             </span>
-            <span className="choice-label">{option}</span>
+            <span className="choice-label">{optionText}</span>
           </button>
         );
       })}

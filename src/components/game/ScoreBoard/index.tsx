@@ -5,13 +5,13 @@ import { GameContext } from "../../../context/GameProvider";
 import "./ScoreBoard.css";
 
 const Scoreboard = () => {
-  const context = useContext(GameContext);
+  const gameState = useContext(GameContext);
 
-  if (!context) {
+  if (!gameState) {
     throw new Error("Scoreboard must be used inside GameProvider");
   }
 
-  const { score } = context;
+  const { score } = gameState;
 
   return (
     <div className="game-stat" aria-label={`Puntaje: ${score}`}>

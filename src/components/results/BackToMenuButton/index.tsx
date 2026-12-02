@@ -5,14 +5,14 @@ import "./BackToMenuButton.css";
 const BackToMenuButton = () => {
   const navigate = useNavigate();
 
-  const handleBackToMenu = () => {
+  const returnToHome = () => {
     navigate("/");
   };
 
   return (
     <button
       type="button"
-      onClick={handleBackToMenu}
+      onClick={returnToHome}
       className="back-to-menu-btn"
       aria-label="Volver a la pantalla principal"
     >

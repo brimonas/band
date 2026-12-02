@@ -13,7 +13,7 @@ import HardGuessForm from "../components/game/HardGuessForm";
 import AnswerFeedback from "../components/game/AnswerFeedback";
 import "./GamePage.css";
 
-const modeConfig: Record<
+const gameModeDetails: Record<
   GameMode,
   {
     name: string;
@@ -39,14 +39,14 @@ const modeConfig: Record<
 };
 
 const GamePage = () => {
-  const context = useContext(GameContext);
+  const gameState = useContext(GameContext);
   const navigate = useNavigate();
 
-  if (!context) {
+  if (!gameState) {
     throw new Error("GamePage must be used inside GameProvider");
   }
 
-  const { gameStatus, gameMode, currentCapitalCountry } = context;
+  const { gameStatus, gameMode, currentCapitalCountry } = gameState;
 
   useEffect(() => {
     if (gameStatus === "finished") {
@@ -58,8 +58,8 @@ const GamePage = () => {
     navigate("/");
   };
 
-  const currentMode = modeConfig[gameMode];
-  const ModeIcon = currentMode.icon;
+  const selectedModeDetails = gameModeDetails[gameMode];
+  const SelectedModeIcon = selectedModeDetails.icon;
 
   return (
     <main className="game-layout fade-in">
@@ -75,9 +75,9 @@ const GamePage = () => {
           <span>Menú</span>
         </button>
 
-        <div className={`game-mode-indicator ${currentMode.className}`}>
-          <ModeIcon size={15} strokeWidth={2} />
-          <span>{currentMode.name}</span>
+        <div className={`game-mode-indicator ${selectedModeDetails.className}`}>
+          <SelectedModeIcon size={15} strokeWidth={2} />
+          <span>{selectedModeDetails.name}</span>
         </div>
 
         <div className="game-hud-group">

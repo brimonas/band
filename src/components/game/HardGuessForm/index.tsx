@@ -5,47 +5,52 @@ import { GameContext } from "../../../context/GameProvider";
 import "./HardGuessForm.css";
 
 const HardGuessForm = () => {
-  const context = useContext(GameContext);
-  const [answer, setAnswer] = useState("");
-  const inputRef = useRef<HTMLInputElement>(null);
+  const gameState = useContext(GameContext);
+  const [answerText, setAnswerText] = useState("");
+  const countryInputRef = useRef<HTMLInputElement>(null);
 
-  if (!context) {
+  if (!gameState) {
     throw new Error("HardGuessForm must be used within GameProvider");
   }
 
-  const { submitAnswer, skipQuestion, isAnswering, currentCountry } = context;
+  const {
+    submitAnswer,
+    skipQuestion,
+    isAnswering,
+    currentCountry,
+  } = gameState;
 
   // Auto-focus input when a new country appears
   useEffect(() => {
-    if (!isAnswering && inputRef.current) {
-      inputRef.current.focus();
+    if (!isAnswering && countryInputRef.current) {
+      countryInputRef.current.focus();
     }
   }, [currentCountry, isAnswering]);
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const submitCountryGuess = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    if (!answer.trim() || isAnswering) return;
+    if (!answerText.trim() || isAnswering) return;
 
-    submitAnswer(answer);
-    setAnswer("");
+    submitAnswer(answerText);
+    setAnswerText("");
   };
 
-  const handleSkip = () => {
+  const skipCountryQuestion = () => {
     if (isAnswering) return;
 
-    setAnswer("");
+    setAnswerText("");
     skipQuestion();
   };
 
   return (
-    <form className="hard-guess-form" onSubmit={handleSubmit}>
+    <form className="hard-guess-form" onSubmit={submitCountryGuess}>
       <input
-        ref={inputRef}
+        ref={countryInputRef}
         className="hard-guess-input"
         type="text"
-        value={answer}
-        onChange={(event) => setAnswer(event.target.value)}
+        value={answerText}
+        onChange={(event) => setAnswerText(event.target.value)}
         placeholder="Escribí el nombre del país..."
         disabled={isAnswering}
         autoComplete="off"
@@ -56,14 +61,14 @@ const HardGuessForm = () => {
         <button
           type="submit"
           className="hard-btn-submit"
-          disabled={!answer.trim() || isAnswering}
+          disabled={!answerText.trim() || isAnswering}
         >
           <span>Adivinar</span>
         </button>
 
         <button
           type="button"
-          onClick={handleSkip}
+          onClick={skipCountryQuestion}
           className="hard-btn-skip"
           disabled={isAnswering}
           title="Saltar a la siguiente bandera restando 1 punto"

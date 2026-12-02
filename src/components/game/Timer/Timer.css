@@ -1,16 +1,27 @@
 .timer-stat {
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
 }
 
 .timer-stat.is-warning {
-  border-color: var(--color-accent-orange);
-  background: var(--color-accent-orange-soft);
+  border-color: #efb4a2;
+  color: #bb553c;
+  background: var(--coral-pale);
+  animation: time-warning 900ms ease-in-out infinite alternate;
 }
 
-.timer-stat.is-warning .game-stat__icon {
-  color: var(--color-accent-orange);
-}
-
+.timer-stat.is-warning .game-stat__icon,
 .timer-stat.is-warning .game-stat__value {
-  color: var(--color-accent-orange);
+  color: #bb553c;
+}
+
+@keyframes time-warning {
+  to {
+    box-shadow: 0 0 0 4px rgba(228, 119, 93, 0.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timer-stat.is-warning {
+    animation: none;
+  }
 }

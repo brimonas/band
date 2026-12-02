@@ -11,38 +11,38 @@ import BackToMenuButton from "../components/results/BackToMenuButton";
 import { saveLeaderboardEntry } from "../services/leaderboardStorage";
 import "./ResultsPage.css";
 
-const modeNames: Record<GameMode, string> = {
+const gameModeLabels: Record<GameMode, string> = {
   "multiple-choice": "Multiple Choice",
   hard: "Modo Experto",
   capitals: "Capitales",
 };
 
 const ResultsPage = () => {
-  const context = useContext(GameContext);
+  const gameState = useContext(GameContext);
 
-  if (!context) {
+  if (!gameState) {
     throw new Error("ResultsPage must be used inside GameProvider");
   }
 
-  const { score, gameMode } = context;
+  const { score, gameMode } = gameState;
 
-  const [name, setName] = useState("");
-  const [saved, setSaved] = useState(false);
+  const [playerName, setPlayerName] = useState("");
+  const [hasSavedScore, setHasSavedScore] = useState(false);
 
-  const handleSaveScore = () => {
-    const trimmedName = name.trim();
+  const savePlayerScore = () => {
+    const normalizedPlayerName = playerName.trim();
 
-    if (!trimmedName || saved) {
+    if (!normalizedPlayerName || hasSavedScore) {
       return;
     }
 
     saveLeaderboardEntry({
-      name: trimmedName,
+      name: normalizedPlayerName,
       score,
       mode: gameMode,
     });
 
-    setSaved(true);
+    setHasSavedScore(true);
   };
 
   return (
@@ -55,19 +55,19 @@ const ResultsPage = () => {
         <div className="results-heading">
           <h1 className="results-title">Fin de la Partida</h1>
           <span className="results-mode-tag">
-            Modalidad: <strong>{modeNames[gameMode]}</strong>
+            Modalidad:             <strong>{gameModeLabels[gameMode]}</strong>
           </span>
         </div>
 
         <ResultScore score={score} />
 
         <div className="results-save-section">
-          {!saved ? (
+          {!hasSavedScore ? (
             <>
-              <PlayerNameInput name={name} onChange={setName} />
+              <PlayerNameInput name={playerName} onChange={setPlayerName} />
               <SaveScoreButton
-                onSave={handleSaveScore}
-                disabled={!name.trim()}
+                onSave={savePlayerScore}
+                disabled={!playerName.trim()}
               />
             </>
           ) : (

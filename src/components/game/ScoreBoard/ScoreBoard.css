@@ -1,36 +1,48 @@
 .game-stat {
+  min-width: 106px;
+  padding: 8px 13px;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-sm);
+  gap: 9px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--blue);
+  background: white;
+  box-shadow: 0 4px 12px rgba(27, 57, 65, 0.04);
 }
 
 .game-stat__icon {
-  color: var(--color-dark);
+  flex: 0 0 auto;
+  color: currentColor;
 }
 
 .game-stat__details {
   display: flex;
-  align-items: baseline;
-  gap: 5px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
 }
 
 .game-stat__label {
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-  color: var(--text-muted);
+  color: var(--muted);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-weight: 500;
 }
 
 .game-stat__value {
-  font-family: var(--font-heading);
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--color-dark);
+  color: var(--ink);
+  font-size: 1.1rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+@media (max-width: 420px) {
+  .game-stat {
+    min-width: 94px;
+    padding: 7px 10px;
+    gap: 7px;
+  }
 }

@@ -6,16 +6,16 @@ import { GameContext } from "../../../context/GameProvider";
 import "./PlayAgainButton.css";
 
 const PlayAgainButton = () => {
-  const context = useContext(GameContext);
+  const gameState = useContext(GameContext);
   const navigate = useNavigate();
 
-  if (!context) {
+  if (!gameState) {
     throw new Error("PlayAgainButton must be used inside GameProvider");
   }
 
-  const { startGame } = context;
+  const { startGame } = gameState;
 
-  const handlePlayAgain = () => {
+  const restartGame = () => {
     startGame();
     navigate("/game");
   };
@@ -23,7 +23,7 @@ const PlayAgainButton = () => {
   return (
     <button
       type="button"
-      onClick={handlePlayAgain}
+      onClick={restartGame}
       className="play-again-btn"
       aria-label="Jugar otra partida"
     >

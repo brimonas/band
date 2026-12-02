@@ -14,17 +14,17 @@ export const generateCapitalsQuestion = (
     throw new Error("Se necesitan al menos cuatro países para jugar");
   }
 
-  const country = countries[Math.floor(Math.random() * countries.length)];
+  const targetCountry = countries[Math.floor(Math.random() * countries.length)];
 
-  const incorrectCapitals = shuffle(
+  const distractorCapitals = shuffle(
     countries
-      .filter((item) => item.name !== country.name)
-      .map((item) => item.capital)
-      .filter((capital) => capital !== country.capital)
+      .filter((candidateCountry) => candidateCountry.name !== targetCountry.name)
+      .map((candidateCountry) => candidateCountry.capital)
+      .filter((capitalName) => capitalName !== targetCountry.capital)
   ).slice(0, 3);
 
   return {
-    country,
-    options: shuffle([country.capital, ...incorrectCapitals]),
+    country: targetCountry,
+    options: shuffle([targetCountry.capital, ...distractorCapitals]),
   };
 };

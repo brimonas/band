@@ -3,33 +3,33 @@ import type { GameMode, LeaderboardEntry } from "../types/game";
 const STORAGE_KEY = "flag-guess-leaderboard";
 
 export const getLeaderboard = (): LeaderboardEntry[] => {
-  const data = localStorage.getItem(STORAGE_KEY);
+  const storedEntries = localStorage.getItem(STORAGE_KEY);
 
-  if (!data) {
+  if (!storedEntries) {
     return [];
   }
 
-  return JSON.parse(data);
+  return JSON.parse(storedEntries);
 };
 
 export const saveLeaderboardEntry = (
   entry: LeaderboardEntry
 ): void => {
-  const leaderboard = getLeaderboard();
+  const leaderboardEntries = getLeaderboard();
 
-  leaderboard.push(entry);
+  leaderboardEntries.push(entry);
 
   localStorage.setItem(
     STORAGE_KEY,
-    JSON.stringify(leaderboard)
+    JSON.stringify(leaderboardEntries)
   );
 };
 export const getLeaderboardByMode = (
-  mode: GameMode
+  selectedMode: GameMode
 ): LeaderboardEntry[] => {
-  const leaderboard = getLeaderboard();
+  const leaderboardEntries = getLeaderboard();
 
-  return leaderboard
-    .filter((entry) => entry.mode === mode)
-    .sort((a, b) => b.score - a.score);
+  return leaderboardEntries
+    .filter((playerEntry) => playerEntry.mode === selectedMode)
+    .sort((leftEntry, rightEntry) => rightEntry.score - leftEntry.score);
 };

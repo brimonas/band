@@ -7,13 +7,13 @@ import ModeButton from "./ModeButton";
 import "./ModeSelector.css";
 
 const ModeSelector = () => {
-  const context = useContext(GameContext);
+  const gameState = useContext(GameContext);
 
-  if (!context) {
+  if (!gameState) {
     throw new Error("ModeSelector must be used within GameProvider");
   }
 
-  const { gameMode, setGameMode } = context;
+  const { gameMode, setGameMode } = gameState;
 
   return (
     <div className="mode-selector">

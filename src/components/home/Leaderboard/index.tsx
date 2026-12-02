@@ -6,21 +6,21 @@ import { getLeaderboardByMode } from "../../../services/leaderboardStorage";
 import type { GameMode } from "../../../types/game";
 import "./Leaderboard.css";
 
-const modeLabels: Record<GameMode, string> = {
+const gameModeLabels: Record<GameMode, string> = {
   "multiple-choice": "Multiple Choice",
   hard: "Modo Experto",
   capitals: "Capitales",
 };
 
 const Leaderboard = () => {
-  const context = useContext(GameContext);
+  const gameState = useContext(GameContext);
 
-  if (!context) {
+  if (!gameState) {
     throw new Error("Leaderboard must be used inside GameProvider");
   }
-  const { gameMode } = context;
+  const { gameMode } = gameState;
 
-  const leaderboard = getLeaderboardByMode(gameMode);
+  const rankedPlayers = getLeaderboardByMode(gameMode);
 
   return (
     <div className="leaderboard-card">
@@ -28,16 +28,16 @@ const Leaderboard = () => {
         <div className="leaderboard-header__titles">
           <h2 className="leaderboard-title">Tabla de Posiciones</h2>
           <span className="leaderboard-subtitle">
-            Modalidad actual: <strong>{modeLabels[gameMode]}</strong>
+            Modalidad actual: <strong>{gameModeLabels[gameMode]}</strong>
           </span>
         </div>
       </div>
 
-      {leaderboard.length === 0 ? (
+      {rankedPlayers.length === 0 ? (
         <div className="leaderboard-empty">
           <Trophy size={32} strokeWidth={1.5} className="leaderboard-empty__icon" />
           <p className="leaderboard-empty__text">
-            No hay puntuaciones registradas en {modeLabels[gameMode]}.
+            No hay puntuaciones registradas en {gameModeLabels[gameMode]}.
           </p>
           <span className="leaderboard-empty__hint">
             Completá una partida para inaugurar la tabla.
@@ -45,19 +45,19 @@ const Leaderboard = () => {
         </div>
       ) : (
         <ul className="leaderboard-list">
-          {leaderboard.slice(0, 10).map((entry, index) => (
+          {rankedPlayers.slice(0, 10).map((playerEntry, playerIndex) => (
             <li
-              key={`${entry.name}-${index}`}
-              className={`leaderboard-item ${index < 3 ? "is-top-tier" : ""}`}
+              key={`${playerEntry.name}-${playerIndex}`}
+              className={`leaderboard-item ${playerIndex < 3 ? "is-top-tier" : ""}`}
             >
               <div className="leaderboard-item__player">
-                <span className={`rank-indicator rank-${index + 1}`}>
-                  {index + 1}
+                <span className={`rank-indicator rank-${playerIndex + 1}`}>
+                  {playerIndex + 1}
                 </span>
-                <span className="player-name">{entry.name}</span>
+                <span className="player-name">{playerEntry.name}</span>
               </div>
               <div className="leaderboard-item__score">
-                <strong>{entry.score}</strong>
+                <strong>{playerEntry.score}</strong>
                 <span className="score-label">pts</span>
               </div>
             </li>
