@@ -1,0 +1,40 @@
+.answer-feedback-spacer {
+  height: 42px;
+  width: 100%;
+}
+
+.answer-feedback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: min(100%, 420px);
+  min-height: 42px;
+  margin: 4px auto 0;
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.92rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.feedback-correct {
+  background: var(--color-accent-green-soft);
+  color: var(--color-accent-green);
+  border: 1.5px solid var(--color-accent-green);
+}
+
+.feedback-incorrect {
+  background: var(--color-accent-orange-soft);
+  color: var(--color-accent-orange);
+  border: 1.5px solid var(--color-accent-orange);
+}
+
+.feedback-icon {
+  flex-shrink: 0;
+}
+
+.feedback-text {
+  letter-spacing: -0.01em;
+}
